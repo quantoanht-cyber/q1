@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 11 – Chương IV: Phép chiếu song song | Học liệu số tương tác</title>
+
+  <!-- KaTeX (HTTPS CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0d9488;
+      --amber: #d97706;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #dbe3ee;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: var(--primary);
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 24px auto 56px;
+      padding: 0 20px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: var(--primary-dark);
+    }
+    .card h3 {
+      margin: 18px 0 8px;
+      font-size: 17px;
+      color: var(--text);
+    }
+    .lead { color: var(--muted); margin: 0 0 16px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: #eff6ff;
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      margin: 12px 0;
+    }
+    .callout.teal {
+      border-left-color: var(--accent);
+      background: #f0fdfa;
+    }
+    .callout.amber {
+      border-left-color: var(--amber);
+      background: #fffbeb;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn.primary:hover { background: var(--primary-dark); }
+    .btn.teal {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn.active-toggle {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Lab Layout */
+    .lab-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .lab-stage.fullscreen-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #0f172a;
+      padding: 18px;
+      margin: 0;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      overflow: auto;
+    }
+    .canvas-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    canvas#labCanvas {
+      display: block;
+      width: 100%;
+      height: 520px;
+      cursor: grab;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef4fb 62%, #e2e8f0 100%);
+    }
+    canvas#labCanvas:active { cursor: grabbing; }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .control-group { margin-bottom: 16px; }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    /* Examples */
+    .step-list {
+      margin: 10px 0 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .step-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      display: none;
+    }
+    .step-item.visible { display: block; animation: fadeIn 0.2s ease; }
+    .step-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #fff;
+    }
+    .quiz-opts {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: #eff6ff; }
+    .quiz-opt.selected { border-color: var(--primary); background: #dbeafe; font-weight: 600; }
+    .quiz-opt.correct { border-color: var(--success); background: #dcfce7; color: #14532d; font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
+    .quiz-explain {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 13.5px;
+      display: none;
+    }
+    .quiz-explain.show { display: block; }
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdfa);
+      border: 1px solid #bfdbfe;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .lab-stage, .lab-stage.fullscreen-mode { grid-template-columns: 1fr; }
+      canvas#labCanvas { height: 390px; }
+    }
+    @media print {
+      .topbar, .btn, .canvas-toolbar { display: none !important; }
+      .tab-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">T11</div>
+        <div>
+          <h1>Bài 05: Phép chiếu song song</h1>
+          <p>Toán 11 · Chương IV: Quan hệ song song trong không gian</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Điều hướng bài học">
+        <button class="tab-btn active" data-tab="intro">1. Khởi động</button>
+        <button class="tab-btn" data-tab="theory">2. Kiến thức trọng tâm</button>
+        <button class="tab-btn" data-tab="lab">3. Phòng thí nghiệm</button>
+        <button class="tab-btn" data-tab="examples">4. Ví dụ minh họa</button>
+        <button class="tab-btn" data-tab="quiz">5. Luyện tập</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: KHỞI ĐỘNG -->
+    <section id="tab-intro" class="tab-panel active">
+      <div class="card">
+        <span class="pill">Đặt vấn đề trực quan</span>
+        <h2>Bóng nắng, công nghệ Goal-line và phép chiếu song song</h2>
+        <p class="lead">
+          Dưới ánh sáng mặt trời (các tia sáng coi như song song), khung cửa sổ và các chấn song đổ bóng lên sàn nhà.
+          Trong bóng đá, công nghệ Goal-line cũng dựa vào việc xác định vị trí hình chiếu của quả bóng so với vạch vôi.
+        </p>
+
+        <div class="grid-2">
+          <div class="callout">
+            <div class="callout-title">Câu hỏi gợi mở 1 (Khung cửa sổ đổ bóng)</div>
+            <p style="margin:0;">
+              Các đường thẳng nối mỗi đỉnh \(A, B, C, D\) của khung cửa với bóng \(A', B', C', D'\) trên sàn nhà
+              có đặc điểm gì? Tâm \(O\) của hình vuông chiếu thành điểm \(O'\) có còn là trung điểm của \(A'C'\) không?
+            </p>
+          </div>
+          <div class="callout teal">
+            <div class="callout-title">Câu hỏi gợi mở 2 (Hình biểu diễn)</div>
+            <p style="margin:0;">
+              Khung cửa sổ hình tròn có chấn song hình vuông \(ABCD\), nhưng bóng trên sàn lại có dạng hình elip
+              với tứ giác \(A'B'C'D'\) là hình bình hành. Vì sao hình dạng thay đổi nhưng tính song song vẫn được giữ?
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn primary" onclick="switchTab('lab')">Mở phòng thí nghiệm tương tác →</button>
+          <button class="btn" onclick="switchTab('theory')">Xem định nghĩa &amp; tính chất</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KIẾN THỨC TRỌNG TÂM -->
+    <section id="tab-theory" class="tab-panel">
+      <div class="card">
+        <span class="pill">Lý thuyết cốt lõi</span>
+        <h2>Kiến thức trọng tâm</h2>
+
+        <div class="callout">
+          <div class="callout-title">1. Định nghĩa phép chiếu song song</div>
+          <p style="margin:0;">
+            Cho mặt phẳng \((\alpha)\) và đường thẳng \(\Delta\) cắt \((\alpha)\). Với mỗi điểm \(M\) trong không gian,
+            xác định điểm \(M'\) như sau: nếu \(M \in \Delta\) thì \(M' = \Delta \cap (\alpha)\); nếu \(M \notin \Delta\)
+            thì \(M'\) là giao điểm của \((\alpha)\) và đường thẳng qua \(M\) song song với \(\Delta\).
+            Phép đặt tương ứng mỗi điểm \(M\) với \(M'\) gọi là <strong>phép chiếu song song</strong> lên \((\alpha)\)
+            theo phương \(\Delta\). Mặt phẳng \((\alpha)\) là <em>mặt phẳng chiếu</em>, \(\Delta\) là <em>phương chiếu</em>.
+          </p>
+        </div>
+
+        <div class="callout amber">
+          <div class="callout-title">Chú ý suy biến</div>
+          <p style="margin:0;">
+            Nếu một đường thẳng song song với phương chiếu \(\Delta\) (hoặc trùng với \(\Delta\)) thì hình chiếu của nó
+            trên \((\alpha)\) là <strong>một điểm</strong>.
+          </p>
+        </div>
+
+        <h3>2. Các tính chất cơ bản</h3>
+        <div class="grid-3">
+          <div class="card" style="margin:0; padding:16px;">
+            <strong>Thẳng hàng &amp; thứ tự</strong>
+            <p style="margin:6px 0 0; font-size:14px; color:var(--muted);">
+              Biến 3 điểm thẳng hàng thành 3 điểm thẳng hàng và không làm thay đổi thứ tự 3 điểm đó.
+            </p>
+          </div>
+          <div class="card" style="margin:0; padding:16px;">
+            <strong>Đoạn thẳng &amp; song song</strong>
+            <p style="margin:6px 0 0; font-size:14px; color:var(--muted);">
+              Biến đường thẳng thành đường thẳng, tia thành tia, đoạn thẳng thành đoạn thẳng; biến hai đường thẳng
+              song song thành hai đường thẳng song song hoặc trùng nhau.
+            </p>
+          </div>
+          <div class="card" style="margin:0; padding:16px;">
+            <strong>Tỉ số độ dài</strong>
+            <p style="margin:6px 0 0; font-size:14px; color:var(--muted);">
+              Giữ nguyên tỉ số độ dài của hai đoạn thẳng cùng nằm trên một đường thẳng hoặc trên hai đường thẳng song song:
+              \(\frac{AB}{CD} = \frac{A'B'}{C'D'}\).
+            </p>
+          </div>
+        </div>
+
+        <h3>3. Ảnh của các hình thường gặp &amp; hình biểu diễn</h3>
+        <div class="grid-2">
+          <div class="callout teal">
+            <div class="callout-title">Ảnh của điểm, đoạn thẳng, tam giác</div>
+            <ul style="margin:6px 0 0; padding-left:18px;">
+              <li>Điểm \(M \mapsto M'\); đoạn thẳng \(AB \mapsto A'B'\) (hoặc 1 điểm nếu \(AB \parallel \Delta\)).</li>
+              <li>Tam giác \(\mapsto\) tam giác (nếu không suy biến); trung điểm \(\mapsto\) trung điểm; trọng tâm \(\mapsto\) trọng tâm.</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <div class="callout-title">Ảnh của tứ giác, đường tròn &amp; hình biểu diễn</div>
+            <ul style="margin:6px 0 0; padding-left:18px;">
+              <li>Hình vuông, chữ nhật, thoi, bình hành \(\mapsto\) hình bình hành.</li>
+              <li>Hình thang có đáy \(AB \parallel CD\) \(\mapsto\) hình thang \(A'B'C'D'\) giữ nguyên tỉ số đáy.</li>
+              <li>Hình tròn (trong mặt phẳng không song song với \(\Delta\)) \(\mapsto\) hình elip.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHÒNG THÍ NGHIỆM TƯƠNG TÁC -->
+    <section id="tab-lab" class="tab-panel">
+      <div class="lab-stage" id="labStage">
+        <div class="canvas-box">
+          <div class="canvas-toolbar">
+            <strong style="font-size:14px;">Mô phỏng phép chiếu song song lên mặt phẳng \((P)\)</strong>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn" id="btnFullscreen">⛶ Phóng to</button>
+              <button class="btn" id="btnReset">↺ Đặt lại</button>
+            </div>
+          </div>
+          <canvas id="labCanvas" width="860" height="520"></canvas>
+        </div>
+
+        <aside class="controls-panel">
+          <div class="control-group">
+            <label>Hình mẫu trong không gian</label>
+            <div class="seg-group" id="shapeButtons">
+              <button class="seg-btn" data-shape="segment">Đoạn thẳng</button>
+              <button class="seg-btn active" data-shape="triangle">Tam giác</button>
+              <button class="seg-btn" data-shape="square">Hình vuông</button>
+              <button class="seg-btn" data-shape="hexagon">Lục giác</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>
+              <span>Góc phương chiếu \(\theta\)</span>
+              <span id="angleVal">35°</span>
+            </label>
+            <input type="range" id="angleSlider" min="-75" max="75" value="35" />
+          </div>
+
+          <div class="control-group">
+            <label>
+              <span>Hướng chiếu sâu (độ lệch \(z\))</span>
+              <span id="depthVal">0.55</span>
+            </label>
+            <input type="range" id="depthSlider" min="0.15" max="1.1" step="0.05" value="0.55" />
+          </div>
+
+          <div class="control-group">
+            <label>
+              <span>Độ cao mặt phẳng chiếu \((P)\)</span>
+              <span id="planeVal">0</span>
+            </label>
+            <input type="range" id="planeSlider" min="-70" max="50" value="0" />
+          </div>
+
+          <div class="control-group">
+            <label>Tùy chọn hiển thị</label>
+            <div class="toggle-grid">
+              <button class="btn active-toggle" id="toggleRays">Đường gióng</button>
+              <button class="btn active-toggle" id="toggleGrid">Lưới tọa độ</button>
+              <button class="btn active-toggle" id="toggleLabels">Nhãn đỉnh</button>
+              <button class="btn" id="toggleAnimate">▶ Tự chạy</button>
+            </div>
+          </div>
+
+          <div class="callout teal" style="margin:12px 0 0; font-size:13px;">
+            <strong>Mẹo:</strong> Kéo trực tiếp lên vùng vẽ để xoay góc nhìn 3D; bật <em>Tự chạy</em> để quan sát
+            sự biến đổi liên tục của hình chiếu.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 4: VÍ DỤ MINH HỌA -->
+    <section id="tab-examples" class="tab-panel">
+      <div class="card">
+        <span class="pill">Lời giải từng bước</span>
+        <h2>Ví dụ minh họa trọng tâm</h2>
+
+        <div class="grid-2">
+          <!-- Ví dụ 1 -->
+          <div class="card" style="margin:0; padding:18px;">
+            <h3 style="margin-top:0;">Ví dụ 1: Lăng trụ tam giác \(ABC.A'B'C'\)</h3>
+            <p style="font-size:14px; color:var(--muted);">
+              Cho hình lăng trụ tam giác \(ABC.A'B'C'\). Gọi \(M\) là trung điểm \(AB\). Xác định hình chiếu của \(A\)
+              và \(M\) trên \((A'B'C')\) theo phương \(CC'\).
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn primary" onclick="revealNextStep('ex1')">Hiện bước tiếp theo</button>
+              <button class="btn" onclick="resetSteps('ex1')">Ẩn bớt</button>
+            </div>
+            <ul class="step-list" id="ex1">
+              <li class="step-item"><span class="step-badge">Bước 1</span> Do \(ABC.A'B'C'\) là lăng trụ nên \(AA' \parallel BB' \parallel CC'\).</li>
+              <li class="step-item"><span class="step-badge">Bước 2</span> Vì \(A' \in (A'B'C')\) nên hình chiếu của \(A\) theo phương \(CC'\) là \(A'\).</li>
+              <li class="step-item"><span class="step-badge">Bước 3</span> Qua \(M\) kẻ \(MM' \parallel AA'\) cắt \(A'B'\) tại \(M'\). Vì \(M' \in (A'B'C')\) nên \(M'\) là hình chiếu của \(M\).</li>
+            </ul>
+          </div>
+
+          <!-- Ví dụ 2 -->
+          <div class="card" style="margin:0; padding:18px;">
+            <h3 style="margin-top:0;">Ví dụ 2: Bảo toàn trung điểm &amp; trọng tâm</h3>
+            <p style="font-size:14px; color:var(--muted);">
+              Phép chiếu song song biến \(\triangle ABC\) thành \(\triangle A'B'C'\), biến trọng tâm \(G\) thành \(G'\).
+              Chứng minh \(G'\) là trọng tâm \(\triangle A'B'C'\).
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn primary" onclick="revealNextStep('ex2')">Hiện bước tiếp theo</button>
+              <button class="btn" onclick="resetSteps('ex2')">Ẩn bớt</button>
+            </div>
+            <ul class="step-list" id="ex2">
+              <li class="step-item"><span class="step-badge">Bước 1</span> Gọi \(M\) là trung điểm \(BC\), \(M'\) là ảnh của \(M\). Ta có \(A, G, M\) thẳng hàng theo thứ tự đó và \(\frac{AG}{AM} = \frac{2}{3}\).</li>
+              <li class="step-item"><span class="step-badge">Bước 2</span> Phép chiếu song song bảo toàn thứ tự và tỉ số nên \(A', G', M'\) thẳng hàng và \(\frac{A'G'}{A'M'} = \frac{2}{3}\).</li>
+              <li class="step-item"><span class="step-badge">Bước 3</span> Tương tự \(M'\) là trung điểm \(B'C'\), suy ra \(G'\) là trọng tâm \(\triangle A'B'C'\).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LUYỆN TẬP TRẮC NGHIỆM -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <span class="pill">Tự đánh giá</span>
+        <h2>Luyện tập trắc nghiệm (6 câu)</h2>
+        <div class="score-banner">
+          <div>
+            <strong id="scoreText">Chưa nộp bài</strong>
+            <div style="font-size:13.5px; color:var(--muted);" id="scoreSub">Chọn đáp án cho các câu hỏi rồi bấm Chấm điểm.</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn primary" id="btnGrade">Chấm điểm</button>
+            <button class="btn" id="btnRetry">Làm lại</button>
+          </div>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tabs
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+      if (tabId === "lab") resizeAndDraw();
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Step reveal
+    function revealNextStep(listId) {
+      const items = document.querySelectorAll(`#${listId} .step-item`);
+      for (const el of items) {
+        if (!el.classList.contains("visible")) {
+          el.classList.add("visible");
+          break;
+        }
+      }
+    }
+    function resetSteps(listId) {
+      document.querySelectorAll(`#${listId} .step-item`).forEach(el => el.classList.remove("visible"));
+    }
+
+    // Lab Canvas Simulation
+    const canvas = document.getElementById("labCanvas");
+    const ctx = canvas.getContext("2d");
+    const state = {
+      shape: "triangle",
+      angleDeg: 35,
+      depth: 0.55,
+      planeOffset: 0,
+      showRays: true,
+      showGrid: true,
+      showLabels: true,
+      animate: false,
+      yaw: 0.35,
+      pitch: 0.25,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      animTime: 0
+    };
+
+    const shapes = {
+      segment: {
+        name: "Đoạn thẳng AB",
+        pts: [
+          { x: -110, y: 125, z: -20, label: "A" },
+          { x: 110, y: 155, z: 25, label: "B" }
+        ],
+        edges: [[0, 1]]
+      },
+      triangle: {
+        name: "Tam giác ABC",
+        pts: [
+          { x: 0, y: 175, z: 0, label: "A" },
+          { x: -115, y: 95, z: -35, label: "B" },
+          { x: 115, y: 105, z: 35, label: "C" }
+        ],
+        edges: [[0, 1], [1, 2], [2, 0]]
+      },
+      square: {
+        name: "Hình vuông ABCD",
+        pts: [
+          { x: -95, y: 165, z: -45, label: "A" },
+          { x: 95, y: 165, z: -45, label: "B" },
+          { x: 95, y: 95, z: 45, label: "C" },
+          { x: -95, y: 95, z: 45, label: "D" }
+        ],
+        edges: [[0, 1], [1, 2], [2, 3], [3, 0]]
+      },
+      hexagon: {
+        name: "Lục giác đều",
+        pts: Array.from({ length: 6 }, (_, i) => {
+          const a = (i * Math.PI) / 3;
+          return {
+            x: Math.cos(a) * 105,
+            y: 135 + Math.sin(a) * 45,
+            z: Math.sin(a) * 55,
+            label: String.fromCharCode(65 + i)
+          };
+        }),
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]]
+      }
+    };
+
+    function project3D(p, cx, cy) {
+      const cosY = Math.cos(state.yaw), sinY = Math.sin(state.yaw);
+      const x1 = p.x * cosY - p.z * sinY;
+      const z1 = p.x * sinY + p.z * cosY;
+      const cosP = Math.cos(state.pitch), sinP = Math.sin(state.pitch);
+      const y2 = p.y * cosP - z1 * sinP;
+      const z2 = p.y * sinP + z1 * cosP;
+      return {
+        x: cx + x1 + z2 * 0.35,
+        y: cy - y2 + z2 * 0.22
+      };
+    }
+
+    function drawLab() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w * 0.5;
+      const cy = h * 0.64 + state.planeOffset;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Plane (P) polygon
+      const planeCorners = [
+        project3D({ x: -320, y: 0, z: -170 }, cx, cy),
+        project3D({ x: 320, y: 0, z: -170 }, cx, cy),
+        project3D({ x: 320, y: 0, z: 170 }, cx, cy),
+        project3D({ x: -320, y: 0, z: 170 }, cx, cy)
+      ];
+      ctx.beginPath();
+      planeCorners.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(37, 99, 235, 0.10)";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#2563eb";
+      ctx.stroke();
+
+      // Grid on (P)
+      if (state.showGrid) {
+        ctx.strokeStyle = "rgba(30, 58, 138, 0.14)";
+        ctx.lineWidth = 1;
+        for (let g = -280; g <= 280; g += 56) {
+          const p1 = project3D({ x: g, y: 0, z: -170 }, cx, cy);
+          const p2 = project3D({ x: g, y: 0, z: 170 }, cx, cy);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+        for (let g = -140; g <= 140; g += 56) {
+          const p1 = project3D({ x: -320, y: 0, z: g }, cx, cy);
+          const p2 = project3D({ x: 320, y: 0, z: g }, cx, cy);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+      }
+
+      // Label (P)
+      ctx.fillStyle = "#1e3a8a";
+      ctx.font = "700 15px Segoe UI, sans-serif";
+      ctx.fillText("(P)", planeCorners[3].x + 12, planeCorners[3].y - 8);
+
+      // Projection vector d
+      const rad = (state.angleDeg * Math.PI) / 180;
+      const dx = Math.sin(rad) * 115;
+      const dy = -Math.cos(rad) * 115;
+      const dz = state.depth * 95;
+
+      const dOrigin = project3D({ x: -260, y: 120, z: -90 }, cx, cy);
+      const dTip = project3D({ x: -260 + dx * 0.65, y: 120 + dy * 0.65, z: -90 + dz * 0.5 }, cx, cy);
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(dOrigin.x, dOrigin.y); ctx.lineTo(dTip.x, dTip.y); ctx.stroke();
+      ctx.fillStyle = "#b45309";
+      ctx.fillText("d", dTip.x + 8, dTip.y - 4);
+
+      const shape = shapes[state.shape];
+      const orig2D = shape.pts.map(p => project3D(p, cx, cy));
+      const projPts = shape.pts.map(p => {
+        const t = Math.max(0.1, p.y / Math.max(12, -dy));
+        return {
+          x: p.x + dx * 0.65 * t,
+          y: 0,
+          z: p.z + dz * 0.45 * t
+        };
+      });
+      const proj2D = projPts.map(p => project3D(p, cx, cy));
+
+      // Rays
+      if (state.showRays) {
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = "rgba(217, 119, 6, 0.72)";
+        ctx.lineWidth = 1.6;
+        shape.pts.forEach((_, i) => {
+          ctx.beginPath();
+          ctx.moveTo(orig2D[i].x, orig2D[i].y);
+          ctx.lineTo(proj2D[i].x, proj2D[i].y);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+      }
+
+      // Projected shape
+      ctx.beginPath();
+      shape.edges.forEach(([a, b]) => {
+        ctx.moveTo(proj2D[a].x, proj2D[a].y);
+        ctx.lineTo(proj2D[b].x, proj2D[b].y);
+      });
+      ctx.strokeStyle = "#0d9488";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Original shape
+      ctx.beginPath();
+      shape.edges.forEach(([a, b]) => {
+        ctx.moveTo(orig2D[a].x, orig2D[a].y);
+        ctx.lineTo(orig2D[b].x, orig2D[b].y);
+      });
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Points & labels
+      shape.pts.forEach((p, i) => {
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.arc(orig2D[i].x, orig2D[i].y, 5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = "#0d9488";
+        ctx.beginPath(); ctx.arc(proj2D[i].x, proj2D[i].y, 5, 0, Math.PI * 2); ctx.fill();
+
+        if (state.showLabels) {
+          ctx.font = "700 13px Segoe UI, sans-serif";
+          ctx.fillStyle = "#0f172a";
+          ctx.fillText(p.label, orig2D[i].x + 8, orig2D[i].y - 6);
+          ctx.fillStyle = "#0f766e";
+          ctx.fillText(p.label + "'", proj2D[i].x + 8, proj2D[i].y + 14);
+        }
+      });
+    }
+
+    function resizeAndDraw() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        canvas.width = Math.round(rect.width * window.devicePixelRatio);
+        canvas.height = Math.round(rect.height * window.devicePixelRatio);
+        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+        canvas.width = Math.round(rect.width);
+        canvas.height = Math.round(rect.height);
+      }
+      drawLab();
+    }
+
+    document.querySelectorAll("#shapeButtons .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#shapeButtons .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.shape = btn.dataset.shape;
+        drawLab();
+      });
+    });
+
+    const angleSlider = document.getElementById("angleSlider");
+    const depthSlider = document.getElementById("depthSlider");
+    const planeSlider = document.getElementById("planeSlider");
+
+    angleSlider.addEventListener("input", e => {
+      state.angleDeg = Number(e.target.value);
+      document.getElementById("angleVal").textContent = state.angleDeg + "°";
+      drawLab();
+    });
+    depthSlider.addEventListener("input", e => {
+      state.depth = Number(e.target.value);
+      document.getElementById("depthVal").textContent = state.depth.toFixed(2);
+      drawLab();
+    });
+    planeSlider.addEventListener("input", e => {
+      state.planeOffset = Number(e.target.value);
+      document.getElementById("planeVal").textContent = state.planeOffset;
+      drawLab();
+    });
+
+    function bindToggle(id, key) {
+      const el = document.getElementById(id);
+      el.addEventListener("click", () => {
+        state[key] = !state[key];
+        el.classList.toggle("active-toggle", state[key]);
+        drawLab();
+      });
+    }
+    bindToggle("toggleRays", "showRays");
+    bindToggle("toggleGrid", "showGrid");
+    bindToggle("toggleLabels", "showLabels");
+
+    let animId = null;
+    document.getElementById("toggleAnimate").addEventListener("click", function () {
+      state.animate = !state.animate;
+      this.classList.toggle("active-toggle", state.animate);
+      this.textContent = state.animate ? "⏸ Tạm dừng" : "▶ Tự chạy";
+      if (state.animate) {
+        const tick = () => {
+          state.animTime += 0.03;
+          state.angleDeg = Math.round(Math.sin(state.animTime) * 60);
+          angleSlider.value = state.angleDeg;
+          document.getElementById("angleVal").textContent = state.angleDeg + "°";
+          drawLab();
+          if (state.animate) animId = requestAnimationFrame(tick);
+        };
+        animId = requestAnimationFrame(tick);
+      } else if (animId) {
+        cancelAnimationFrame(animId);
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state.angleDeg = 35; state.depth = 0.55; state.planeOffset = 0; state.yaw = 0.35; state.pitch = 0.25;
+      angleSlider.value = 35; depthSlider.value = 0.55; planeSlider.value = 0;
+      document.getElementById("angleVal").textContent = "35°";
+      document.getElementById("depthVal").textContent = "0.55";
+      document.getElementById("planeVal").textContent = "0";
+      drawLab();
+    });
+
+    document.getElementById("btnFullscreen").addEventListener("click", function () {
+      const stage = document.getElementById("labStage");
+      const active = stage.classList.toggle("fullscreen-mode");
+      this.textContent = active ? "✕ Thu nhỏ" : "⛶ Phóng to";
+      setTimeout(resizeAndDraw, 60);
+    });
+
+    canvas.addEventListener("pointerdown", e => {
+      state.dragging = true; state.lastX = e.clientX; state.lastY = e.clientY;
+    });
+    window.addEventListener("pointermove", e => {
+      if (!state.dragging) return;
+      state.yaw += (e.clientX - state.lastX) * 0.008;
+      state.pitch = Math.max(-0.2, Math.min(0.85, state.pitch + (e.clientY - state.lastY) * 0.006));
+      state.lastX = e.clientX; state.lastY = e.clientY;
+      drawLab();
+    });
+    window.addEventListener("pointerup", () => { state.dragging = false; });
+
+    // Quiz
+    const quizData = [
+      {
+        q: "Qua phép chiếu song song, tính chất nào sau đây KHÔNG nhất thiết được bảo toàn?",
+        opts: ["Ba điểm thẳng hàng", "Song song của hai đường thẳng", "Độ dài đoạn thẳng", "Tỉ số độ dài hai đoạn thẳng cùng nằm trên một đường thẳng"],
+        ans: 2,
+        exp: "Phép chiếu song song nói chung không giữ nguyên độ dài đoạn thẳng (trừ trường hợp đặc biệt), nhưng giữ nguyên thẳng hàng, thứ tự, tính song song (hoặc trùng) và tỉ số độ dài."
+      },
+      {
+        q: "Hình chiếu của một đường thẳng qua phép chiếu song song theo phương song song với đường thẳng đó là:",
+        opts: ["Một đường thẳng", "Một điểm", "Một đoạn thẳng", "Một mặt phẳng"],
+        ans: 1,
+        exp: "Nếu đường thẳng song song với phương chiếu thì mọi điểm trên nó đều chiếu về cùng một giao điểm với mặt phẳng chiếu."
+      },
+      {
+        q: "Phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng:",
+        opts: ["Song song", "Trùng nhau", "Song song hoặc trùng nhau", "Cắt nhau"],
+        ans: 2,
+        exp: "Theo tính chất của phép chiếu song song, ảnh của hai đường thẳng song song có thể song song hoặc trùng nhau."
+      },
+      {
+        q: "Hình biểu diễn của một hình vuông (không nằm trong mặt phẳng song song với phương chiếu) thường là:",
+        opts: ["Hình thang", "Hình bình hành", "Hình chữ nhật", "Hình elip"],
+        ans: 1,
+        exp: "Các cặp cạnh đối song song của hình vuông được bảo toàn nên hình biểu diễn là hình bình hành."
+      },
+      {
+        q: "Hình biểu diễn của một hình tròn (không song song với phương chiếu) là:",
+        opts: ["Hình vuông", "Đoạn thẳng", "Hình elip", "Tam giác"],
+        ans: 2,
+        exp: "Dưới phép chiếu song song, hình tròn chiếu thành hình elip."
+      },
+      {
+        q: "Cho tam giác ABC có M là trung điểm BC. Ảnh A'B'C' và M' qua phép chiếu song song thỏa mãn:",
+        opts: ["M' là trung điểm A'C'", "M' là trung điểm B'C'", "A'M' vuông góc B'C'", "B'M' = 2 M'C'"],
+        ans: 1,
+        exp: "Phép chiếu song song giữ nguyên thứ tự và tỉ số độ dài BM/BC = 1/2 nên M' là trung điểm B'C'."
+      }
+    ];
+
+    const userAnswers = new Array(quizData.length).fill(null);
+    const quizContainer = document.getElementById("quizContainer");
+
+    function renderQuiz() {
+      quizContainer.innerHTML = quizData.map((item, idx) => `
+        <div class="quiz-q" id="q-${idx}">
+          <div><strong>Câu ${idx + 1}.</strong> ${item.q}</div>
+          <div class="quiz-opts">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="quiz-opt" data-q="${idx}" data-o="${oIdx}">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div class="quiz-explain" id="exp-${idx}"><strong>Giải thích:</strong> ${item.exp}</div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.dataset.q);
+          const oIdx = Number(btn.dataset.o);
+          userAnswers[qIdx] = oIdx;
+          document.querySelectorAll(`#q-${qIdx} .quiz-opt`).forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+      });
+    }
+
+    document.getElementById("btnGrade").addEventListener("click", () => {
+      let correct = 0;
+      quizData.forEach((item, idx) => {
+        const opts = document.querySelectorAll(`#q-${idx} .quiz-opt`);
+        opts.forEach((b, oIdx) => {
+          b.classList.remove("correct", "wrong");
+          if (oIdx === item.ans) b.classList.add("correct");
+          if (userAnswers[idx] === oIdx && oIdx !== item.ans) b.classList.add("wrong");
+        });
+        if (userAnswers[idx] === item.ans) correct++;
+        document.getElementById(`exp-${idx}`).classList.add("show");
+      });
+      const score = ((correct / quizData.length) * 10).toFixed(1);
+      document.getElementById("scoreText").textContent = `Kết quả: ${correct}/${quizData.length} câu đúng (${score}/10 điểm)`;
+      document.getElementById("scoreSub").textContent = "Xem giải thích chi tiết bên dưới từng câu.";
+    });
+
+    document.getElementById("btnRetry").addEventListener("click", () => {
+      userAnswers.fill(null);
+      renderQuiz();
+      document.getElementById("scoreText").textContent = "Chưa nộp bài";
+      document.getElementById("scoreSub").textContent = "Chọn đáp án cho các câu hỏi rồi bấm Chấm điểm.";
+    });
+
+    renderQuiz();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true }
+          ]
+        });
+      }
+      resizeAndDraw();
+    });
+    window.addEventListener("resize", resizeAndDraw);
+  </script>
+</body>
+</html>
